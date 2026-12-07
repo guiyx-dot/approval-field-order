@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>审批记录 · 字段排序 · 需求说明</title>
+  <style>
+    :root { --bg: #f3f5f7; --ink: #1f1f1f; --sub: #595959; --line: #e6e8eb; --teal: #13c2c2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 14px; line-height: 1.6; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; }
+    h1 { margin: 0; font-size: 26px; }
+    h2 { margin: 0 0 12px; font-size: 16px; }
+    .lead { margin: 8px 0 0; color: var(--sub); }
+    .card { background: #fff; border-radius: 12px; padding: 18px; margin-top: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #fafafa; color: var(--sub); font-weight: 550; }
+    td.item, th.item { white-space: nowrap; width: 88px; }
+    .shots { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 12px; margin: 0 0 16px; }
+    .shots figure { margin: 0; }
+    .shots img { width: 100%; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    figcaption { margin-top: 6px; color: var(--sub); font-size: 12px; line-height: 1.5; }
+    ol { margin: 8px 0 0; padding-left: 20px; }
+    li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>审批记录 · 字段排序</h1>
+    <p class="lead">商户后台「审核管理」下的审批记录管理、提报人审批记录，两页一起改。列表上的字段没有从属关系，设置可见字段时可以自己排顺序。明细数据的设置可见字段不动。</p>
+
+    <section class="card">
+      <h2>改动内容</h2>
+      <div class="shots">
+        <figure>
+          <img src="assets/approval-field-order/01-list.png" alt="审批记录管理列表" />
+          <figcaption>审批记录管理。提报人审批记录同样改。两页的列顺序都跟着各自「已选字段」的顺序走。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/approval-field-order/02-fields.png" alt="设置可见字段的已选字段可拖动" />
+          <figcaption>排序看右侧「已选字段」：拖动手柄调整顺序，叉掉即取消勾选。图里左侧的分组标题这次要去掉。图里的线索编号、车牌号等是示意，不是审批记录的字段。</figcaption>
+        </figure>
+      </div>
+      <table>
+        <thead><tr><th class="item">项</th><th>现在</th><th>改为</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="item">范围</td>
+            <td>只准备改审批记录管理</td>
+            <td>审批记录管理、提报人审批记录一起改。明细数据不改</td>
+          </tr>
+          <tr>
+            <td class="item">一级分类</td>
+            <td>设置可见字段按「审批链基础信息、审批链业务信息、领取人信息、商品订单信息」分组，分组可折叠，分组标题可整组勾选</td>
+            <td>去掉这四个分组，也去掉分组的折叠和整组勾选。字段平铺，勾选只针对单个字段</td>
+          </tr>
+          <tr>
+            <td class="item">字段顺序</td>
+            <td>勾选后仍按字段原来的定义顺序出现在列表里，用户排不了</td>
+            <td>列表列顺序等于「已选字段」从上到下的顺序。用户想怎么排就怎么排</td>
+          </tr>
+          <tr>
+            <td class="item">弹窗</td>
+            <td>只有左侧勾选</td>
+            <td>左侧平铺勾选，右侧「已选字段」。右侧顺序就是列表顺序</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>
